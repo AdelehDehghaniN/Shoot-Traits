@@ -127,7 +127,7 @@ Users can select image folders, visualize the generated binary masks, inspect de
 
 ### Leaf Detection Options
 
-Users can manually click on the rosette image to define the rosette center. The GUI also provides options to adjust the radius of the inner removal circle as a percentage of the rosette size.
+Users can click the rosette image to manually define the rosette center. The GUI also provides options to adjust the radius of the inner removal circle as a percentage of the rosette size.
 
 Detected leaves can be visually inspected and manually corrected. Users can add missing leaves or delete incorrectly detected leaves before confirming the final results.
 
@@ -187,10 +187,6 @@ A demonstration of the Leaf GUI, showing leaf segmentation, petiole detection, a
 ---
 
 **Author:** Adeleh Dehghani Nazhvani
-
-**Language:** Python
-
-**Application:** Automated plant phenotyping of *Arabidopsis thaliana*
 
 **Language:** Python
 
