@@ -187,7 +187,11 @@ A demonstration of the Rosette GUI, including image processing, segmentation, an
 
 A demonstration of the Leaf GUI, showing leaf segmentation, petiole detection, and trait extraction.
 
-![Leaf GUI Demo](Demo/Leaf_GUI.gif)
+<p align="center">
+  <img src="Demo/Leaf_GUI_1.png" width="45%">
+  <img src="Demo/Leaf_GUI_2.png" width="45%">
+
+</p>
 
 ---
 
