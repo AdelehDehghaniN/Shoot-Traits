@@ -659,7 +659,7 @@ class LeafGUI(tk.Tk):
 
     def __init__(self):
         super().__init__()
-        self.title("Leaf Binary Mask and Area")
+        self.title("Leaf_GUI")
         self.geometry("900x600")
         self.minsize(700, 550)
 
