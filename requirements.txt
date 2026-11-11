@@ -1,1 +1,15 @@
+## Software Requirements
+- Python 3.14.6
+- cv2 == 4.13.0
+- matplotlib == 3.11.0
+- matplotlib-inline == 0.2.1
+- numpy == 2.5.1
+- pandas == 3.0.3
+- scipy == 1.18.0
+- scikit-image == 0.26.0
+- scikit-learn   == 1.9.0
+- pillow == 12.1.1
+- seaborn == 0.13.2
+- shapely == 2.2.0
+- statsmodels ==0.15.0
 
