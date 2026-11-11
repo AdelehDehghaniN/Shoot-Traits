@@ -180,7 +180,7 @@ class RosetteGUI(tk.Tk):
 
     def __init__(self):
         super().__init__()
-        self.title("Rosette Leaf Counter")
+        self.title("Rosette_GUI")
         self.geometry("900x600")
         self.minsize(700, 550)
 
