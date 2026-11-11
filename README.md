@@ -19,8 +19,8 @@ Shoot-Phenotyping/
 ├── /
 │
 ├── Demo/
-│   ├── Rosette_GUI.gif
-│   └── Leaf_GUI.gif
+│   ├── Bur-0_rosette.jpg
+│   └── Bur-0_leaf.jpg
 │
 ├── requirements.txt
 │
@@ -118,25 +118,34 @@ The results are exported for further statistical analysis.
 
 The Leaf GUI enables automated segmentation and phenotyping of individual leaves.
 
-Users can select image folders, generate binary masks, inspect segmentation results, and extract leaf morphological features.
+Users can select image folders, visualize the generated binary masks, inspect the detected petiole, and extract leaf morphological features.
 
-The workflow includes:
+### Workflow
 
 1. Image loading and preprocessing.
 2. Automated leaf segmentation and binary mask generation.
 3. Petiole detection and extraction.
 4. Calculation of leaf morphological traits.
-5. Export of segmentation masks and measurements.
+5. Export of binary masks and quantitative measurements.
 
-The extracted traits include:
+### Extracted Traits
 
-- **Leaf area:** Total area of the segmented leaf.
-- **Petiole length:** Length of the detected petiole.
-- **Leaf number:** Number of leaves identified in the rosette.
+- **TotalLeafArea_px:** Total area of the segmented leaf, including the petiole.
+- **LeafBladeArea_px:** Area of the leaf blade, excluding the petiole.
+- **PetioleArea_px:** Area of the detected petiole.
+- **LeafAspectRatio:** Aspect ratio of the leaf.
+- **PetioleLength_px:** Length of the detected petiole.
 
-The GUI also provides options for inspecting and correcting segmentation results before confirming the measurements.
+### Petiole Detection Options
 
-The resulting binary masks are saved separately, and quantitative measurements are exported to an Excel file for downstream analysis.
+The GUI provides two alternative options for petiole detection, corresponding to **short** and **long** petiole estimates.
+
+Users can switch between the two detection results, visually inspect the detected petiole, and select the preferred result before confirming the measurements.
+
+### Output
+
+- Binary masks are saved separately in the output folder.
+- Quantitative leaf measurements are exported to an Excel file for downstream analysis.
 
 ## 6. Demo
 
