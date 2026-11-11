@@ -176,7 +176,12 @@ Users can switch between the two detection results, visually inspect the detecte
 
 A demonstration of the Rosette GUI, including image processing, segmentation, and trait extraction.
 
-![Rosette GUI Demo](Demo/Rosette_GUI.gif)
+<p align="center">
+  <img src="Demo/Rosette_GUI_1.png" width="45%">
+  <img src="Demo/Rosette_GUI_2.png" width="45%">
+  <img src="Demo/Rosette_GUI_3.png" width="45%">
+  <img src="Demo/Rosette_GUI_4.png" width="45%">
+</p>
 
 ### Leaf GUI
 
