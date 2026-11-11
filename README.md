@@ -97,22 +97,45 @@ python Leaf_GUI.py
 
 *Replace the script names above with the actual entry-point filenames if they differ.*
 
+
 ## 4. Rosette Traits
 
-The Rosette GUI is designed for automated phenotyping of Arabidopsis rosettes from plant images.
+The Rosette GUI is designed for automated phenotyping of *Arabidopsis thaliana* rosettes from plant images.
 
-It processes plant images, generates binary masks, and extracts morphological features describing rosette architecture and shape.
+Users can select image folders, visualize the generated binary masks, inspect detected leaves, make manual corrections, and extract rosette morphological features.
 
-The extracted traits include:
+### Workflow
 
-- **Rosette area:** Total area occupied by the rosette.
-- **Perimeter:** Length of the rosette boundary.
-- **Circularity:** Measure of how closely the rosette shape resembles a circle.
-- **Compactness:** Measure describing the spatial compactness of the rosette.
-- **Skewness:** Measure describing the asymmetry of the rosette shape.
-- **Leaf number:** Number of leaves detected in the rosette.
+1. Image loading and preprocessing.
+2. Automated rosette segmentation and binary mask generation.
+3. Leaf detection.
+4. Calculation of rosette morphological traits.
+5. Export of binary masks, annotated rosette images, and quantitative measurements.
 
-The results are exported for further statistical analysis.
+### Extracted Traits
+
+- **RosetteCenter_(x,y):** Coordinates of the rosette center.
+- **ProjectedRosetteArea_px:** Projected area of the rosette.
+- **RosettePerimeter_px:** Perimeter of the rosette.
+- **Circularity:** Measure of rosette shape circularity.
+- **Compactness:** Measure of rosette compactness.
+- **Skewness:** Measure of rosette shape asymmetry.
+- **InnerExclusionPercentage_%:** Percentage of the rosette area excluded by the inner removal circle.
+- **NumberInitialLeaves:** Number of initially detected leaves.
+- **NumberDeletedLeaves:** Number of leaves manually deleted during correction.
+- **NumberFinalLeaves:** Final number of leaves after manual correction.
+
+### Leaf Detection Options
+
+Users can manually click on the rosette image to define the rosette center. The GUI also provides options to adjust the radius of the inner removal circle as a percentage of the rosette size.
+
+Detected leaves can be visually inspected and manually corrected. Users can add missing leaves or delete incorrectly detected leaves before confirming the final results.
+
+### Output
+
+- **Binary masks:** Saved separately in the output folder.
+- **Annotated PNG images:** Showing the rosette center, inner removal circle, and detected leaf tips.
+- **Excel file:** Containing quantitative measurements for downstream statistical analysis.
 
 ## 5. Leaf Traits
 
