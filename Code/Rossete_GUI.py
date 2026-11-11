@@ -6,7 +6,7 @@ This GUI application allows users to:
 1- Select input and output folders: Choose a folder containing cleaned rosette images and a destination folder for saving the results.
 2- Process each rosette image individually:
     User selection: Click on the rosette center to define its position.
-    User adjustment: Define the radius of the removal circle as a percentage of the image size.
+    User adjustment: Define the radius of the removal circle as a percentage of the rosette size.
     Automatic detection: Detect the leaf tips and display them directly on the image canvas.
     User correction: Add missing leaf tips using the left mouse button and remove incorrectly detected leaf tips using the right mouse button.
     User confirmation: Confirm the selected center, removal circle, and leaf tips before proceeding to the next image.
