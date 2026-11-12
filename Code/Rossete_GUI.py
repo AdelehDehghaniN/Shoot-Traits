@@ -6,7 +6,7 @@ This GUI application allows users to:
 1- Select input and output folders: Choose a folder containing cleaned rosette images and a destination folder for saving the results.
 2- Process each rosette image individually:
     User selection: Click on the rosette center to define its position.
-    User adjustment: Define the radius of the removal circle as a percentage of the rosette size.
+    User adjustment: Define the radius of the removal circle as a percentage of the image size.
     Automatic detection: Detect the leaf tips and display them directly on the image canvas.
     User correction: Add missing leaf tips using the left mouse button and remove incorrectly detected leaf tips using the right mouse button.
     User confirmation: Confirm the selected center, removal circle, and leaf tips before proceeding to the next image.
@@ -202,6 +202,7 @@ class RosetteGUI(tk.Tk):
         self.gray_display = None         # RGB version used for display
         self.current_points = []         # list of (y, x) leaf-tip coordinates
         
+        self.circle_applied = False
         self.initial_points = []
         self.initial_num_leaves = 0
         self.deleted_points = 0
@@ -263,13 +264,7 @@ class RosetteGUI(tk.Tk):
         self.canvas.get_tk_widget().pack(side=tk.TOP, fill=tk.BOTH, expand=True,padx=6, pady=(0, 6))
         self.canvas.mpl_connect("button_press_event", self.on_click)
 
-#-------------------------------------------------------------------------------------------------------
-### Button highlight helper
-    def _highlight_button(self, button):
-        """Visually mark `button` as the active/selected one and reset the rest."""
-        # for b in self.all_buttons:
-        #     b.config(bg=self.DEFAULT_BTN_BG, fg="black")
-        # button.config(bg=self.ACTIVE_BTN_BG, fg=self.ACTIVE_BTN_FG)
+
 #-------------------------------------------------------------------------------------------------------        
 ### Input and output folder selection
 
@@ -277,7 +272,7 @@ class RosetteGUI(tk.Tk):
         folder = filedialog.askdirectory(title="Select a Folder Containing Rosette Images")
         if not folder:
             return
-        self._highlight_button(self.input_btn)
+        
         if not os.path.isdir(folder):
            messagebox.showerror("Invalid Folder", "Please Select a Folder")
            return
@@ -297,8 +292,6 @@ class RosetteGUI(tk.Tk):
         if not folder:
             return
         
-        self._highlight_button(self.output_btn)
- 
         if not os.path.isdir(folder):
             messagebox.showerror("Invalid Folder","Please Select a Folder")
             return
@@ -322,14 +315,12 @@ class RosetteGUI(tk.Tk):
 ### Main processing loop
 
     def start_processing(self):
-        self._highlight_button(self.start_btn)
         self.current_index = -1
         self.results = []
         self.skip_btn.config(state=tk.NORMAL)
         self.next_image()
 
     def next_image(self):
-        self._highlight_button(self.skip_btn)
         self.current_index += 1
 
         if self.current_index >= len(self.image_files):
@@ -358,7 +349,7 @@ class RosetteGUI(tk.Tk):
 
         mask = self._compute_green_mask(image_rgb)
         self.current_mask = mask
-
+        
         contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         if not contours:
             self.status_var.set(f"No plant detected in {os.path.basename(image_path)}, skipping.")
@@ -370,6 +361,8 @@ class RosetteGUI(tk.Tk):
         self.plant_radius = min_radius
         self.radius = (float(self.circle_percent.get()) / 100.0) * self.plant_radius
 
+        self.circle_applied = False
+        self.circle_percent_entry.config(state="normal")
         self.mode = "select_center"
         self.center = None
         self.current_points = []
@@ -476,7 +469,7 @@ class RosetteGUI(tk.Tk):
         
     def _update_circle_preview(self, event=None):
         """Update the circle preview when the percentage changes."""
-        if self.mode != "select_center" or self.center is None:
+        if self.mode != "select_center" or self.center is None or self.circle_applied:
             return
 
         try:
@@ -529,6 +522,13 @@ class RosetteGUI(tk.Tk):
                 return
 
             self.radius = (percentage / 100.0) * self.plant_radius
+            # Lock the percentage entry
+            self.circle_percent_entry.config(state="disabled")
+            self.circle_applied = True
+
+            # Show confirmation message
+            self.status_var.set( f"Circle applied ({percentage:g}%). "
+                                "The exclusion percentage can no longer be changed for this image.")
             self._process_leaf_detection()
 
         elif self.mode == "edit_leaves":
@@ -686,7 +686,6 @@ class RosetteGUI(tk.Tk):
         return skewnessNormalized
     
     def confirm_and_next(self):
-        self._highlight_button(self.confirm_btn)
         image_path = self.image_files[self.current_index]
         num_leaves = len(self.current_points)
         cx, cy = self.center
