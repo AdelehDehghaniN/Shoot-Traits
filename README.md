@@ -101,7 +101,7 @@ python Leaf_GUI.py
 
 ## 4. Rosette Traits
 
-The Rosette GUI is designed for automated phenotyping of plant rosettes from plant images.
+The Rosette GUI is designed for automated phenotyping of plant rosette images.
 
 Users can select image folders, visualize the generated binary masks, inspect detected leaves, make manual corrections, and extract rosette morphological features.
 
