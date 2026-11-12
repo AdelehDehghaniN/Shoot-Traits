@@ -200,4 +200,4 @@ A demonstration of the Leaf GUI, showing leaf segmentation, petiole detection, a
 
 **Language:** Python
 
-**Application:** Automated plant phenotyping of *Arabidopsis thaliana*
+**Application:** Automated plant phenotyping
