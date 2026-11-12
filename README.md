@@ -1,7 +1,7 @@
 # Shoot-Traits
 # Automated Plant Phenotyping GUIs 🌱
 
-A collection of Python-based graphical user interfaces (GUIs) for automated plant phenotyping in *Arabidopsis thaliana*. These tools facilitate the extraction of rosette- and leaf-level morphological traits from plant images using image processing and segmentation techniques.
+A collection of Python-based graphical user interfaces (GUIs) for automated plant phenotyping. These tools facilitate the extraction of rosette- and leaf-level morphological traits from plant images using image processing and segmentation techniques.
 
 The repository contains two independent applications:
 
@@ -18,8 +18,10 @@ Shoot-Phenotyping/
 │   ├── Rosette_GUI.py
 │
 ├── Demo/
-│   ├── Bur-0_rosette.jpg
-│   └── Bur-0_leaf.jpg
+│   ├── Bur-0_rosette_17.jpg
+│   └── Bur-0_rosette_27.jpg
+│   └── Bay-0_leaf_17.jpg
+│   └── Bur-0_leaf_27.jpg
 │
 ├── requirements.txt
 │
@@ -99,7 +101,7 @@ python Leaf_GUI.py
 
 ## 4. Rosette Traits
 
-The Rosette GUI is designed for automated phenotyping of *Arabidopsis thaliana* rosettes from plant images.
+The Rosette GUI is designed for automated phenotyping of plant rosettes from plant images.
 
 Users can select image folders, visualize the generated binary masks, inspect detected leaves, make manual corrections, and extract rosette morphological features.
 
@@ -166,8 +168,8 @@ Users can switch between the two detection results, visually inspect the detecte
 
 ### Output
 
-- Binary masks are saved separately in the output folder.
-- Quantitative leaf measurements are exported to an Excel file for downstream analysis.
+- **Binary masks:** are saved separately in the output folder.
+- **Excel file:** Quantitative leaf measurements are exported to an Excel file for downstream analysis.
 
 ## 6. Demo
 
