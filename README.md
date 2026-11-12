@@ -15,8 +15,7 @@ Shoot-Phenotyping/
 │
 ├── Code/
 │   ├── Leaf_GUI.py
-│   ├── Roseete_GUI.py
-├── /
+│   ├── Rosette_GUI.py
 │
 ├── Demo/
 │   ├── Bur-0_rosette.jpg
@@ -78,7 +77,7 @@ source venv/bin/activate
 **Step 4. Install the required packages**
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 **Step 5. Run the applications**
