@@ -115,9 +115,9 @@ Users can select image folders, visualize the generated binary masks, inspect de
 
 ### Extracted Traits
 
-- **RosetteCenter_(x,y):** Coordinates of the rosette center.
-- **ProjectedRosetteArea_px:** Projected area of the rosette.
-- **RosettePerimeter_px:** Perimeter of the rosette.
+- **RosetteCenter_(x,y):** Coordinates of the rosette center [row,column].
+- **ProjectedRosetteArea_px:** Projected area of the rosette in pixels.
+- **RosettePerimeter_px:** Perimeter of the rosette in pixels.
 - **Circularity:** Measure of rosette shape circularity.
 - **Compactness:** Measure of rosette compactness.
 - **Skewness:** Measure of rosette shape asymmetry.
@@ -154,11 +154,11 @@ Users can select image folders, visualize the generated binary masks, inspect th
 
 ### Extracted Traits
 
-- **TotalLeafArea_px:** Total area of the segmented leaf, including the petiole.
-- **LeafBladeArea_px:** Area of the leaf blade, excluding the petiole.
-- **PetioleArea_px:** Area of the detected petiole.
+- **TotalLeafArea_px:** Total area of the segmented leaf, including the petiole in pixels.
+- **LeafBladeArea_px:** Area of the leaf blade, excluding the petiole, in pixels.
+- **PetioleArea_px:** Area of the detected petiole in pixels.
 - **LeafAspectRatio:** Aspect ratio of the leaf.
-- **PetioleLength_px:** Length of the detected petiole.
+- **PetioleLength_px:** Length of the detected petiole in pixels.
 
 ### Petiole Detection Options
 
@@ -168,8 +168,8 @@ Users can switch between the two detection results, visually inspect the detecte
 
 ### Output
 
-- **Binary masks:** are saved separately in the output folder.
-- **Excel file:** Quantitative leaf measurements are exported to an Excel file for downstream analysis.
+- **Binary masks:** Saved separately in the output folder.
+- **Excel file:** Containing Quantitative measurements for downstream statistical analysis.
 
 ## 6. Demo
 
