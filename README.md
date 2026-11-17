@@ -183,14 +183,16 @@ The following outputs are automatically exported to the selected output folder:
   
 ### Extracted Traits
 
-- **TotalLeafArea_px:** Total area of the segmented leaf, including the petiole in pixels.
+- **TotalLeafArea_px:** Total area of the segmented leaf, including the petiole, in pixels.
 - **LeafBladeArea_px:** Area of the leaf blade, excluding the petiole, in pixels.
 - **PetioleArea_px:** Area of the detected petiole in pixels.
 - **LeafAspectRatio:** Aspect ratio of the leaf.
 - **PetioleLength_px:** Length of the detected petiole in pixels.
-
-
-
+- **TotalLeafArea_cm2:** Total area of the segmented leaf, including the petiole, in cm^2.
+- **LeafBladeArea_cm2:**  Area of the leaf blade, excluding the petiole, in  cm^2.
+- **PetioleArea_cm2:** Area of the detected petiole in cm^2.
+- **PetioleLength_cm:** Length of the detected petiole in cm.
+- **Resolution:**  Resolution of the image.                       
 
 <p align="center">
   <img src="Doc-Images/Rosette_GUI_1.png" width="45%">
