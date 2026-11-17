@@ -107,12 +107,38 @@ Users can select image folders, visualize the generated binary masks, inspect de
 
 ### Workflow
 
-1. Image loading and preprocessing.
-2. Automated rosette segmentation and binary mask generation.
-3. Leaf detection.
-4. Calculation of rosette morphological traits.
-5. Export of binary masks, annotated rosette images, and quantitative measurements.
+1. Image Loading
 
+Select the folder containing the rosette images, then choose an output folder where the generated results will be saved. Click Start to begin the workflow.
+
+2. Rosette Center and Inner Exclusion Circle
+
+The rosette image will be displayed in the GUI. Click on the center of the rosette to define its position, then enter a percentage value to adjust the radius of the inner exclusion circle.
+
+The selected center and exclusion circle will be displayed on the image for visual inspection.
+
+Optionally, enter the image resolution (pixels per cm) to obtain trait measurements in both pixels and centimeters. If the resolution field is left empty, measurements will be reported in pixels only.
+
+Click Apply Circle once the settings are satisfactory.
+
+3. Leaf Detection and Manual Correction
+
+Detected leaves will be displayed on the rosette image for visual inspection and manual correction.
+- Add leaves: Left-click on a missing leaf.
+- Delete leaves: Right-click on an incorrectly detected leaf.
+Once the corrections are complete, click Confirm to proceed.
+
+4. Rosette Trait Calculation
+
+The GUI automatically calculates the rosette morphological traits based on the final segmentation and corrected leaf detection results.
+
+5. Export Results
+
+The following outputs are automatically exported to the selected output folder:
+- **Binary masks:** Saved separately in the output folder.
+- **Annotated PNG images:** Showing the rosette center, inner removal circle, and detected leaf tips.
+- **Excel file:** Containing quantitative measurements for downstream statistical analysis.
+  
 ### Extracted Traits
 
 - **RosetteCenter_(x,y):** Coordinates of the rosette center [row,column].
@@ -126,17 +152,7 @@ Users can select image folders, visualize the generated binary masks, inspect de
 - **NumberDeletedLeaves:** Number of leaves manually deleted during correction.
 - **NumberFinalLeaves:** Final number of leaves after manual correction.
 
-### Leaf Detection Options
 
-Users can click the rosette image to manually define the rosette center. The GUI also provides options to adjust the radius of the inner removal circle as a percentage of the rosette size.
-
-Detected leaves can be visually inspected and manually corrected. Users can add missing leaves or delete incorrectly detected leaves before confirming the final results.
-
-### Output
-
-- **Binary masks:** Saved separately in the output folder.
-- **Annotated PNG images:** Showing the rosette center, inner removal circle, and detected leaf tips.
-- **Excel file:** Containing quantitative measurements for downstream statistical analysis.
 
 ## 5. Leaf Traits
 
