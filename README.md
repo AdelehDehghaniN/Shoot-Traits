@@ -107,29 +107,29 @@ Users can select image folders, view the generated binary masks, inspect detecte
 
 ### Workflow
 
-# 1. Image Loading
+#### 1. Image Loading
 
 Select the folder containing the rosette images, then choose an output folder to save the generated results. Click Start to begin the workflow.
 
-# 2. Rosette Center and Inner Exclusion Circle
+#### 2. Rosette Center and Inner Exclusion Circle
 
 The rosette image will be displayed in the GUI. Click on the center of the rosette to define its position, then enter a percentage value to adjust the radius of the inner exclusion circle.
 The selected center and exclusion circle will be displayed on the image for visual inspection.
 Optionally, enter the image resolution (pixels per cm) to obtain trait measurements in both pixels and centimeters. If the resolution field is left empty, measurements will be reported in pixels only.
 Click Apply Circle once the settings are satisfactory.
 
-# 3. Leaf Detection and Manual Correction
+#### 3. Leaf Detection and Manual Correction
 
 Detected leaves will be displayed on the rosette image for visual inspection and manual correction.
 - Add leaves: Left-click on a missing leaf.
 - Delete leaves: Right-click on an incorrectly detected leaf.
 Once the corrections are complete, click Confirm to proceed.
 
-# 4. Rosette Trait Calculation
+#### 4. Rosette Trait Calculation
 
 The GUI automatically calculates the rosette morphological traits based on the final segmentation and corrected leaf detection results.
 
-# 5. Export Results
+#### 5. Export Results
 
 The following outputs are automatically exported to the selected output folder:
 - **Binary masks:** Saved separately in the output folder.
