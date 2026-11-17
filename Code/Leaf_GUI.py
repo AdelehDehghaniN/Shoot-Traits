@@ -8,9 +8,9 @@ This GUI application allows users to:
 2- Process each leaf image individually:
     2-1- Generate a binary leaf mask, detect the leaf centerline, and automatically estimate the petiole-to-blade transition using two methods (Kneedle and hinge detection).
     2-2- Calculate and display the separated leaf blade and petiole regions based on the selected transition point.
-    2-3- USer choose between Short and Long petiole length options based on visual inspection.
-    2-3- User csn switch between Short and Long to compare the resulting segmentation. The displayed segmentation and measurements are updated automatically whenever the selection changes.
-    2-4- User confirm the preferred segmentation before proceeding to the next image.
+    2-3- User chooses between Short and Long petiole length options based on visual inspection.
+    2-3- User can switch between Short and Long to compare the resulting segmentation. The displayed segmentation and measurements are updated automatically whenever the selection changes.
+    2-4- User confirms the preferred segmentation before proceeding to the next image.
 3- Save the results, including:
     3-1- Binary leaf masks.
     3-2- An Excel file containing the following leaf traits:
@@ -189,7 +189,7 @@ def postprocess_centerline(coords: np.ndarray, mask: np.ndarray,
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     The distance transform of the mask gives the local half-width at every
     point along the centerline.  The petiole is the narrow end (small DT
-    values) and the blade tip is the wide-then-tapering far end.  We compare
+    values), and the blade tip is the wide-then-tapering far end.  We compare
     the mean DT over the first 10 % of the path with the mean over the last
     10 %, and flip the array if needed so index 0 is always the petiole end.
  
@@ -656,11 +656,15 @@ class LeafGUI(tk.Tk):
     DEFAULT_BTN_BG = "#f0f0f0"
     ACTIVE_BTN_BG = "#4a90d9"
     ACTIVE_BTN_FG = "white"
+    GREEN_BTN_BG = "#B7E4C7"
+    GREEN_BTN_FG = "#24543A"
+    SKIP_BTN_BG = "#B7D7F0"
+    SKIP_BTN_FG = "#24496B" 
 
     def __init__(self):
         super().__init__()
         self.title("Leaf_GUI")
-        self.geometry("900x600")
+        self.geometry("1000x600")
         self.minsize(700, 550)
 
         self.input_dir = ""
@@ -684,17 +688,9 @@ class LeafGUI(tk.Tk):
         self.output_btn = tk.Button(control, text="Select Output Folder",command=self.select_output_folder)
         self.output_btn.pack(side=tk.LEFT, padx=3)
 
-        self.start_btn = tk.Button(control, text="Start", state=tk.DISABLED,command=self.start_processing)
+        self.start_btn = tk.Button(control, text="Start",bg=self.GREEN_BTN_BG,fg=self.GREEN_BTN_FG, state=tk.DISABLED,command=self.start_processing)
         self.start_btn.pack(side=tk.LEFT, padx=3)
         
-        self.confirm_btn = tk.Button(control,text="Confirm",state=tk.DISABLED,command=self.confirm_current_image)
-        self.confirm_btn.pack(side=tk.LEFT, padx=12)
-        
-        self.skip_btn = tk.Button(control, text="Skip",state=tk.DISABLED, command=self.skip_current_image)
-        self.skip_btn.pack(side=tk.LEFT, padx=3)
-
-        self.all_buttons = [self.input_btn, self.output_btn, self.start_btn, self.skip_btn]
-
         info = tk.Frame(self)
         info.pack(side=tk.TOP, fill=tk.X, padx=6)
 
@@ -716,6 +712,30 @@ class LeafGUI(tk.Tk):
                        command=self.update_petiole_display).pack(side=tk.LEFT)
         tk.Radiobutton(lenght_frame, text="Long", variable=self.lenght_var, value="long",
                        command=self.update_petiole_display).pack(side=tk.LEFT)
+        
+        # Optional resolution entry
+        tk.Label(control, text="Resolution (cm/pixel):").pack(side=tk.LEFT, padx=(10, 2))              
+        self.resolution_entry = tk.Entry(control, width=8, fg="gray")
+        self.resolution_entry.pack(side=tk.LEFT, padx=3)
+        self.resolution_entry.insert(0, "Optional")
+        def clear_resolution_placeholder(event):
+            if self.resolution_entry.get() == "Optional":
+                self.resolution_entry.delete(0, tk.END)
+                self.resolution_entry.config(fg="black")
+        def restore_resolution_placeholder(event):
+            if not self.resolution_entry.get().strip():
+                self.resolution_entry.insert(0, "Optional")
+                self.resolution_entry.config(fg="gray")
+        self.resolution_entry.bind("<FocusIn>", clear_resolution_placeholder)
+        self.resolution_entry.bind("<FocusOut>", restore_resolution_placeholder)
+        
+        self.confirm_btn = tk.Button(control,text="Confirm",bg=self.GREEN_BTN_BG,fg=self.GREEN_BTN_FG,state=tk.DISABLED,command=self.confirm_current_image)
+        self.confirm_btn.pack(side=tk.LEFT, padx=12)
+        
+        self.skip_btn = tk.Button(control, text="Skip",bg=self.SKIP_BTN_BG,fg=self.SKIP_BTN_FG,state=tk.DISABLED, command=self.skip_current_image)
+        self.skip_btn.pack(side=tk.LEFT, padx=3)
+
+        self.all_buttons = [self.input_btn, self.output_btn, self.start_btn, self.skip_btn]
 
         ### Plot
         self.fig = Figure(figsize=(14, 5))
@@ -732,10 +752,14 @@ class LeafGUI(tk.Tk):
         self.canvas.get_tk_widget().pack(side=tk.TOP,fill=tk.BOTH,expand=True,padx=6,pady=(0, 6))
 
     # ---------------------------------------------------------
-    def _highlight_button(self, button):
+    def highlight_button(self, button):
         for b in self.all_buttons:
-            b.config(bg=self.DEFAULT_BTN_BG, fg="black")
-        button.config(bg=self.ACTIVE_BTN_BG, fg=self.ACTIVE_BTN_FG)
+            if b == self.start_btn:
+                b.config(bg=self.GREEN_BTN_BG, fg=self.GREEN_BTN_FG)
+            elif b == self.skip_btn:
+                b.config(bg=self.SKIP_BTN_BG, fg=self.SKIP_BTN_FG)
+            else:
+                b.config(bg=self.DEFAULT_BTN_BG, fg="black")
 
     # ---------------------------------------------------------
     # Input/output folder selection — same pattern as supplied GUI
@@ -745,7 +769,7 @@ class LeafGUI(tk.Tk):
         if not folder:
             return
 
-        self._highlight_button(self.input_btn)
+        self.highlight_button(self.input_btn)
 
         if not os.path.isdir(folder):
             messagebox.showerror("Invalid Folder", "Please Select a Folder")
@@ -758,7 +782,7 @@ class LeafGUI(tk.Tk):
         extensions = ['*.jpg', '*.jpeg', '*.png', '*.tif']
         self.image_files = [f for ext in extensions for f in glob.glob(os.path.join(folder, ext))]
 
-        self._update_folder_label()
+        self.update_folder_label()
 
         if not self.image_files:
             messagebox.showerror(
@@ -767,14 +791,14 @@ class LeafGUI(tk.Tk):
             self.start_btn.config(state=tk.DISABLED)
             return
 
-        self._check_ready()
+        self.check_ready()
 
     def select_output_folder(self):
         folder = filedialog.askdirectory(title="Select Output Folder")
         if not folder:
             return
 
-        self._highlight_button(self.output_btn)
+        self.highlight_button(self.output_btn)
 
         if not os.path.isdir(folder):
             messagebox.showerror("Invalid Folder", "Please Select a Folder")
@@ -782,24 +806,24 @@ class LeafGUI(tk.Tk):
 
         self.output_dir = folder
         self.output_file_path = os.path.join(folder, "Leaf_Traits.xlsx")
-        self._update_folder_label()
-        self._check_ready()
+        self.update_folder_label()
+        self.check_ready()
 
-    def _update_folder_label(self):
+    def update_folder_label(self):
         input_status = "✓ Set" if self.input_dir else "✗ Not set"
         output_status = "✓ Set" if self.output_dir else "✗ Not set"
         self.folders_var.set(
             f"Input folder: {input_status}  |  Images found: {len(self.image_files)}\n"
             f"Output folder: {output_status}"  )
 
-    def _check_ready(self):
+    def check_ready(self):
         if self.image_files and self.output_dir:
             self.start_btn.config(state=tk.NORMAL)
    
     # ---------------------------------------------------------
     # Processing loop — automatic, using the user's segmentation steps
     def start_processing(self):
-        self._highlight_button(self.start_btn)
+        self.highlight_button(self.start_btn)
 
         self.start_btn.config(state=tk.DISABLED)
         self.input_btn.config(state=tk.DISABLED)
@@ -812,9 +836,9 @@ class LeafGUI(tk.Tk):
         self.mask_dir = os.path.join(self.output_dir, "BinaryMasks")
         os.makedirs(self.mask_dir, exist_ok=True)
 
-        self._show_current_image()
+        self.show_current_image()
 
-    def _show_current_image(self):
+    def show_current_image(self):
 
         # Check whether all images have been reviewed
         if self.current_index >= len(self.image_files):
@@ -1061,13 +1085,35 @@ class LeafGUI(tk.Tk):
             if self.pending_mask is not None:
                 imsave(self.pending_mask_path,self.pending_mask.astype(np.uint8) * 255,check_contrast=False )
 
-            # Add the confirmed result to the results list
-            self.results.append(self.pending_result.copy())
+            # Copy the confirmed measurements
+            result_to_save = self.pending_result.copy()
 
-        except Exception as exc:
-           messagebox.showerror("Could Not Save Mask",
-                                f"Could not save the binary mask:\n{exc}" )
-           return
+            # Read optional resolution
+            resolution_text = self.resolution_entry.get().strip()
+
+            if resolution_text.lower() not in ("optional", ""):
+                try:
+                    resolution = float(resolution_text)
+
+                    if resolution <= 0:
+                        raise ValueError
+
+                except ValueError:
+                    messagebox.showerror("Invalid Resolution","Please enter a positive number or leave the field empty."        )
+                    return
+
+                # Convert pixel measurements to cm-based measurements
+                result_to_save.update({"LeafBladeArea_cm2": (result_to_save["LeafBladeArea_px"] * resolution**2),
+                                   "PetioleArea_cm2": (result_to_save["PetioleArea_px"] * resolution**2),
+                                   "PetioleLength_cm": (result_to_save["PetioleLength_px"] * resolution),
+                                   "Resolution": resolution })
+
+                # Add the result
+            self.results.append(result_to_save)
+
+        except Exception as exc:  
+            messagebox.showerror("Could Not Save Mask",f"Could not save the binary mask:\n{exc}" )
+            return
 
         # Move to the next image only after confirmation
         self.current_index += 1
@@ -1081,7 +1127,7 @@ class LeafGUI(tk.Tk):
         self.skip_btn.config(state=tk.DISABLED)
 
         # Display the next image
-        self.after(10, self._show_current_image)
+        self.after(10, self.show_current_image)
     
     def skip_current_image(self):
 
@@ -1103,7 +1149,7 @@ class LeafGUI(tk.Tk):
         # Move to the next image
         self.current_index += 1
 
-        self.after(10, self._show_current_image)
+        self.after(10, self.show_current_image)
 
     def _save_results(self):
         try:
