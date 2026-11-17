@@ -15,7 +15,7 @@ This GUI application allows users to:
     3-2- Annotated PNG images showing the rosette center, removal circle, and leaf tips.
     3-3- A running Excel file containing the following rosette traits:
         * Filename
-        * RosetteCenter_(x,y) — both coordinates stored as a tuple in one column, e.g. (250, 180).
+        * RosetteCenter_(x,y) — both coordinates stored as a tuple in one column, e.g., (250, 180).
         * ProjectedRosetteArea_px
         * RosettePerimeter_px
         * Circularity
@@ -181,7 +181,7 @@ class RosetteGUI(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Rosette_GUI")
-        self.geometry("900x600")
+        self.geometry("1100x600")
         self.minsize(700, 550)
 
         # ---- workflow state ----
@@ -226,16 +226,34 @@ class RosetteGUI(tk.Tk):
         self.start_btn = tk.Button(control, text="Start", bg=self.GREEN_BTN_BG, fg=self.GREEN_BTN_FG, state=tk.DISABLED,command=self.start_processing)
         self.start_btn.pack(side=tk.LEFT, padx=3)
         
+             
+        tk.Label(control, text="Resolution (cm/pixel):").pack(side=tk.LEFT, padx=(10, 2))              
+        self.resolution_entry = tk.Entry(control, width=8, fg="gray")
+        self.resolution_entry.pack(side=tk.LEFT, padx=3)
+        self.resolution_entry.insert(0, "Optional")
+        def clear_resolution_placeholder(event):
+            if self.resolution_entry.get() == "Optional":
+                self.resolution_entry.delete(0, tk.END)
+                self.resolution_entry.config(fg="black")
+        def restore_resolution_placeholder(event):
+            if not self.resolution_entry.get().strip():
+                self.resolution_entry.insert(0, "Optional")
+                self.resolution_entry.config(fg="gray")
+        self.resolution_entry.bind("<FocusIn>", clear_resolution_placeholder)
+        self.resolution_entry.bind("<FocusOut>", restore_resolution_placeholder)
+
+           
         tk.Label(control, text="Center exclusion (%):").pack(side=tk.LEFT, padx=(15, 2))
         self.circle_percent_entry = tk.Entry(control, textvariable=self.circle_percent, width=6)
         self.circle_percent_entry.pack(side=tk.LEFT, padx=3)
-        self.circle_percent_entry.bind("<KeyRelease>", self._update_circle_preview)
-        self.confirm_btn = tk.Button(control, text="Apply Circle",bg=self.GREEN_BTN_BG, fg=self.GREEN_BTN_FG,state=tk.DISABLED,command=self._handle_confirm)
+        self.circle_percent_entry.bind("<KeyRelease>", self.update_circle_preview)
+        self.confirm_btn = tk.Button(control, text="Apply",bg=self.GREEN_BTN_BG, fg=self.GREEN_BTN_FG,state=tk.DISABLED,command=self.handle_confirm)
 
-        # self.confirm_btn = tk.Button(control, text="Confirm", state=tk.DISABLED,command=self.confirm_and_next)
+       
+        
         self.confirm_btn.pack(side=tk.LEFT, padx=3)
 
-        self.skip_btn = tk.Button(control, text="Skip Image", bg=self.SKIP_BTN_BG, fg=self.SKIP_BTN_FG, state=tk.DISABLED,command=self.next_image)
+        self.skip_btn = tk.Button(control, text="Skip", bg=self.SKIP_BTN_BG, fg=self.SKIP_BTN_FG, state=tk.DISABLED,command=self.next_image)
         self.skip_btn.pack(side=tk.LEFT, padx=3)
         
         # keep a list of all the buttons so we can reset/highlight them
@@ -280,12 +298,12 @@ class RosetteGUI(tk.Tk):
         self.input_dir = folder
         extensions = ['*.jpg', '*.jpeg', '*.png', '*.tif']
         self.image_files = [f for ext in extensions for f in glob.glob(os.path.join(folder, ext))]
-        self._update_folder_label()
+        self.update_folder_label()
         if not self.image_files:
             messagebox.showerror("No Images Found","Please Select a Folder Containing Images")
             self.start_btn.config(state=tk.DISABLED)
             return
-        self._check_ready()
+        self.check_ready()
 
     def select_output_folder(self):
         folder = filedialog.askdirectory(title="Select Output Folder")
@@ -297,17 +315,17 @@ class RosetteGUI(tk.Tk):
             return
         self.output_dir = folder
         self.output_file_path = os.path.join(folder, "Rosette_Traits.xlsx")
-        self._update_folder_label()
-        self._check_ready()
+        self.update_folder_label()
+        self.check_ready()
 
-    def _update_folder_label(self):
+    def update_folder_label(self):
         input_status = "✓ Set" if self.input_dir else "✗ Not set"
         output_status = "✓ Set" if self.output_dir else "✗ Not set"
 
         self.folders_var.set(f"Input folder: {input_status}  |  " f"Images found: {len(self.image_files)}\n"
         f"Output folder: {output_status}" )
 
-    def _check_ready(self):
+    def check_ready(self):
         if self.image_files and self.output_dir:
             self.start_btn.config(state=tk.NORMAL)
 
@@ -335,9 +353,10 @@ class RosetteGUI(tk.Tk):
             return
 
         image_path = self.image_files[self.current_index]
-        self.progress_var.set(
-            f"Image {self.current_index + 1}/{len(self.image_files)} " )
-
+        self.progress_var.set( f"Image {self.current_index + 1}/{len(self.image_files)} " )
+        # Unlock resolution for the next image
+        self.resolution_entry.config(state="normal")
+        self.circle_percent_entry.config(state="normal")
         image = cv2.imread(image_path)
         if image is None:
             self.status_var.set(f"Could not read {os.path.basename(image_path)}, skipping.")
@@ -347,7 +366,7 @@ class RosetteGUI(tk.Tk):
         self.raw_image = image
         image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
-        mask = self._compute_green_mask(image_rgb)
+        mask = self.compute_green_mask(image_rgb)
         self.current_mask = mask
         
         contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -380,7 +399,7 @@ class RosetteGUI(tk.Tk):
         self.confirm_btn.config(state=tk.DISABLED)
 
     @staticmethod
-    def _compute_green_mask(image_rgb):
+    def compute_green_mask(image_rgb):
         image_hsv = color.rgb2hsv(image_rgb)
         hue, sat, val = image_hsv[:, :, 0], image_hsv[:, :, 1], image_hsv[:, :, 2]
 
@@ -411,8 +430,8 @@ class RosetteGUI(tk.Tk):
             self.ax.clear()
             self.ax.imshow(cv2.cvtColor(self.raw_image, cv2.COLOR_BGR2RGB))
             self.ax.axis("off")
-            self._update_circle_preview()
-            self.confirm_btn.config(state=tk.NORMAL,text="Apply Circle")
+            self.update_circle_preview()
+            self.confirm_btn.config(state=tk.NORMAL,text="Apply")
             self.status_var.set("Adjust the exclusion percentage."
                                 "Click 'Apply Circle' if the circle looks right." )
 
@@ -431,9 +450,9 @@ class RosetteGUI(tk.Tk):
 
                # Count how many points were actually removed
                 self.deleted_points += old_count - new_count
-            self._redraw_leaf_points()
+            self.redraw_leaf_points()
 
-    def _process_leaf_detection(self):
+    def process_leaf_detection(self):
         cx, cy = self.center
         mask = self.current_mask
 
@@ -463,11 +482,11 @@ class RosetteGUI(tk.Tk):
         self.initial_num_leaves = len(self.initial_points)
 
         self.mode = "edit_leaves"
-        self._redraw_leaf_points()
+        self.redraw_leaf_points()
         self.status_var.set("Left-click: Add leaf \n Right-click: Remove leaf \n  Click 'Confirm' To Continue"   )
         self.confirm_btn.config(state=tk.NORMAL, text="Confirm")
         
-    def _update_circle_preview(self, event=None):
+    def update_circle_preview(self, event=None):
         """Update the circle preview when the percentage changes."""
         if self.mode != "select_center" or self.center is None or self.circle_applied:
             return
@@ -499,26 +518,20 @@ class RosetteGUI(tk.Tk):
                             "or click Apply Circle." )
 
 
-    def _handle_confirm(self):
+    def handle_confirm(self):
         """Apply the circle or confirm the leaf count, depending on the mode."""
         if self.mode == "select_center":
             if self.center is None:
-                messagebox.showwarning(
-                "Select Center",
-                "Please click the rosette center first."
-            )
+                messagebox.showwarning("Select Center","Please click the rosette center first." )
                 return
-
             try:
                 percentage = float(self.circle_percent_entry.get().strip())
             except ValueError:
-                    messagebox.showerror("Invalid Percentage",
-                "Enter a number between 0 and 100." )
+                    messagebox.showerror("Invalid Percentage","Enter a number between 0 and 100.")
                     return
 
             if not 0 <= percentage <= 100:
-                messagebox.showerror( "Invalid Percentage",
-                                     "Enter a number between 0 and 100." )
+                messagebox.showerror( "Invalid Percentage","Enter a number between 0 and 100." )
                 return
 
             self.radius = (percentage / 100.0) * self.plant_radius
@@ -529,12 +542,15 @@ class RosetteGUI(tk.Tk):
             # Show confirmation message
             self.status_var.set( f"Circle applied ({percentage:g}%). "
                                 "The exclusion percentage can no longer be changed for this image.")
-            self._process_leaf_detection()
+            # Lock resolution and circle percentage for this image
+            self.resolution_entry.config(state="disabled")
+            self.circle_percent_entry.config(state="disabled")
+            self.process_leaf_detection()
 
         elif self.mode == "edit_leaves":
             self.confirm_and_next()
 
-    def _redraw_leaf_points(self):
+    def redraw_leaf_points(self):
         self.ax.clear()
         self.ax.imshow(self.gray_display)
         for y, x in self.current_points:
@@ -546,7 +562,7 @@ class RosetteGUI(tk.Tk):
     # ---------------------------------------------------------
     ### Rosette Features Extraction
 
-    def Rosette_features(self, image_path, num_leaves):
+    def Rosette_features(self, image_path, num_leaves, resolution=None):
         
         ###Rosette Binary Mask
         # Convert to HSV
@@ -611,7 +627,7 @@ class RosetteGUI(tk.Tk):
                
         ### Area
         area = np.sum(binary>0)
-        # area_cm = area*(resolution**2)
+   
         
         ### Find contours
         # Make sure it is uint8
@@ -621,7 +637,12 @@ class RosetteGUI(tk.Tk):
         largest_contour = max(contours, key=cv2.contourArea)
         contour_area = cv2.contourArea(largest_contour)
         perimeter = cv2.arcLength(largest_contour, True) 
-        # perimeter_cm = perimeter*resolution
+      
+        
+        ###Area and PErimeter in Cm
+        if resolution is not None:
+            area_cm = area * (resolution ** 2)
+            perimeter_cm = perimeter * resolution
 
         ### Circularity  
         # which is 1 for a perfect circle and goes down as far as 0 for highly non-circular shapes!
@@ -635,12 +656,18 @@ class RosetteGUI(tk.Tk):
         compactness = area/hull_area
 
 
-        return ({
-            "ProjectedRosetteArea_px": area,
-            "RosettePerimeter_px": perimeter,
-            "Cicularity":circularity,
-            "Compactness":compactness,
-            },mask_path)
+        traits = { "ProjectedRosetteArea_px": area,
+                 "RosettePerimeter_px": perimeter,
+                 "Cicularity": circularity,
+                 "Compactness": compactness}
+
+        # If resolution is provided
+        if resolution is not None:
+            traits.update({ "ProjectedRosetteArea_cm2": area_cm,
+                            "RosettePerimeter_cm": perimeter_cm,
+                            "Resolution": resolution})
+
+        return traits, mask_path
 
 #---------------------------------------------------------------------------------------------------------
 ### Saving results 
@@ -681,16 +708,28 @@ class RosetteGUI(tk.Tk):
         else:
             skewnessNormalized = sp.stats.skew(densityRatios)
 
-       
-
         return skewnessNormalized
     
     def confirm_and_next(self):
         image_path = self.image_files[self.current_index]
         num_leaves = len(self.current_points)
         cx, cy = self.center
-        
-        Rosette_traits,mask_path = self.Rosette_features(image_path, num_leaves)
+
+        resolution_text = self.resolution_entry.get().strip()
+        # Treat the placeholder as an empty field
+        if resolution_text.lower() in ("optional", ""):
+            resolution = None
+        else:          
+           try:
+               resolution = float(resolution_text)
+               if resolution <= 0:
+                   raise ValueError
+           except ValueError:
+                    messagebox.showerror("Invalid Resolution","Please enter a positive number or leave the field empty."        )
+                    return
+
+            
+        Rosette_traits,mask_path = self.Rosette_features(image_path, num_leaves,resolution)
         skewness_normalized = self.Rosette_skewness(mask_path)
         
         
@@ -711,6 +750,7 @@ class RosetteGUI(tk.Tk):
             "Added Leaves": self.added_points,
             "NumberFinalLeaves": num_leaves
             })
+        
 
         # Save results to Excel
         df = pd.DataFrame(self.results)
