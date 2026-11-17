@@ -15,7 +15,7 @@ This GUI application allows users to:
     3-2- Annotated PNG images showing the rosette center, removal circle, and leaf tips.
     3-3- A running Excel file containing the following rosette traits:
         * Filename
-        * RosetteCenter_(x,y) — both coordinates stored as a tuple in one column, e.g., (250, 180).
+        * RosetteCenter_(x,y) — both coordinates stored as a tuple in one column, e.g. (250, 180).
         * ProjectedRosetteArea_px
         * RosettePerimeter_px
         * Circularity
@@ -25,6 +25,9 @@ This GUI application allows users to:
         * NumberInitialLeaves
         * NumberDeletedLeaves
         * NumberFinalLeaves
+        * ProjectedRosetteArea_cm2
+        * RosettePerimeter_cm
+        *Resolution
 
 Author: Adeleh
 """
