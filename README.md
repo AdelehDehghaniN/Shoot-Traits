@@ -109,21 +109,21 @@ Users can select image folders, view the generated binary masks, inspect detecte
 
 #### 1. Image Loading
 
-Select the folder containing the rosette images, then choose an output folder to save the generated results. Click Start to begin the workflow.
+Select the folder containing the rosette images, then choose an output folder to save the generated results. Click "Start" to begin the workflow.
 
 #### 2. Rosette Center and Inner Exclusion Circle
 
 The rosette image will be displayed in the GUI. Click on the center of the rosette to define its position, then enter a percentage value to adjust the radius of the inner exclusion circle.
 The selected center and exclusion circle will be displayed on the image for visual inspection.
 Optionally, enter the image resolution (pixels per cm) to obtain trait measurements in both pixels and centimeters. If the resolution field is left empty, measurements will be reported in pixels only.
-Click Apply Circle once the settings are satisfactory.
+Click "Apply" once the settings are satisfactory.
 
 #### 3. Leaf Detection and Manual Correction
 
 Detected leaves will be displayed on the rosette image for visual inspection and manual correction.
 - Add leaves: Left-click on a missing leaf.
 - Delete leaves: Right-click on an incorrectly detected leaf.
-Once the corrections are complete, click Confirm to proceed.
+Once the corrections are complete, click "Confirm" to proceed.
 
 #### 4. Rosette Trait Calculation
 
@@ -159,12 +159,28 @@ Users can select image folders, visualize the generated binary masks, inspect th
 
 ### Workflow
 
-1. Image loading and preprocessing.
-2. Automated leaf segmentation and binary mask generation.
-3. Petiole detection and extraction.
-4. Calculation of leaf morphological traits.
-5. Export of binary masks and quantitative measurements.
+#### 1. Image Loading
 
+Select the folder containing the leaf images, then choose an output folder to save the generated results. Click "Start" to begin the workflow.
+
+#### 2. Petiole Position Identification
+
+The GUI displays the original leaf image, its corresponding binary mask, and a processed image showing the detected leaf blade and petiole, separated by a line.
+Select either Short Petiole or Long Petiole to determine the appropriate petiole separation position. Choose Short Petiole when the leaf visibly has a short petiole; otherwise, select Long Petiole.
+The selected separation line will be displayed on the image for visual inspection. You can switch between the two options until you are satisfied with the result.
+Optionally, enter the image resolution (pixels per cm) to obtain trait measurements in both pixels and centimeters. If the resolution field is left empty, measurements will be reported in pixels only.
+Click "Confirm" once the selected petiole position is satisfactory.
+
+#### 3. Leaf Trait Calculation
+
+The GUI automatically calculates leaf morphological traits based on the binary mask and the confirmed petiole position.
+
+#### 4. Export Results
+
+The following outputs are automatically exported to the selected output folder:
+- **Binary masks:** Saved separately in the output folder.
+- **Excel file:** Containing quantitative leaf measurements for downstream statistical analysis.
+  
 ### Extracted Traits
 
 - **TotalLeafArea_px:** Total area of the segmented leaf, including the petiole in pixels.
@@ -173,22 +189,8 @@ Users can select image folders, visualize the generated binary masks, inspect th
 - **LeafAspectRatio:** Aspect ratio of the leaf.
 - **PetioleLength_px:** Length of the detected petiole in pixels.
 
-### Petiole Detection Options
 
-The GUI provides two alternative options for petiole detection, corresponding to **short** and **long** petiole estimates.
 
-Users can switch between the two detection results, visually inspect the detected petiole, and select the preferred result before confirming the measurements.
-
-### Output
-
-- **Binary masks:** Saved separately in the output folder.
-- **Excel file:** Containing Quantitative measurements for downstream statistical analysis.
-
-## 6. Demo
-
-### Rosette GUI
-
-A demonstration of the Rosette GUI, including image processing, segmentation, and trait extraction.
 
 <p align="center">
   <img src="Doc-Images/Rosette_GUI_1.png" width="45%">
@@ -197,15 +199,6 @@ A demonstration of the Rosette GUI, including image processing, segmentation, an
   <img src="Doc-Images/Rosette_GUI_4.png" width="45%">
 </p>
 
-### Leaf GUI
-
-A demonstration of the Leaf GUI, showing leaf segmentation, petiole detection, and trait extraction.
-
-<p align="center">
-  <img src="Doc-Images/Leaf_GUI_1.png" width="45%">
-  <img src="Doc-Images/Leaf_GUI_2.png" width="45%">
-
-</p>
 
 ---
 
