@@ -8,9 +8,9 @@ This GUI application allows users to:
 2- Process each leaf image individually:
     2-1- Generate a binary leaf mask, detect the leaf centerline, and automatically estimate the petiole-to-blade transition using two methods (Kneedle and hinge detection).
     2-2- Calculate and display the separated leaf blade and petiole regions based on the selected transition point.
-    2-3- User chooses between Short and Long petiole length options based on visual inspection.
-    2-3- User can switch between Short and Long to compare the resulting segmentation. The displayed segmentation and measurements are updated automatically whenever the selection changes.
-    2-4- User confirms the preferred segmentation before proceeding to the next image.
+    2-3- USer choose between Short and Long petiole length options based on visual inspection.
+    2-3- User csn switch between Short and Long to compare the resulting segmentation. The displayed segmentation and measurements are updated automatically whenever the selection changes.
+    2-4- User confirm the preferred segmentation before proceeding to the next image.
 3- Save the results, including:
     3-1- Binary leaf masks.
     3-2- An Excel file containing the following leaf traits:
@@ -20,6 +20,12 @@ This GUI application allows users to:
         * PetioleArea_px
         * LeafAspectRatio
         * PetioleLength_px
+        *TotalLeafArea_cm2
+        *LeafBladeArea_cm2
+        *PetioleArea_cm2
+        *PetioleLength_cm
+        *Resolution                  
+
 
 Author: Adeleh
 
@@ -189,7 +195,7 @@ def postprocess_centerline(coords: np.ndarray, mask: np.ndarray,
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     The distance transform of the mask gives the local half-width at every
     point along the centerline.  The petiole is the narrow end (small DT
-    values), and the blade tip is the wide-then-tapering far end.  We compare
+    values) and the blade tip is the wide-then-tapering far end.  We compare
     the mean DT over the first 10 % of the path with the mean over the last
     10 %, and flip the array if needed so index 0 is always the petiole end.
  
@@ -1103,7 +1109,8 @@ class LeafGUI(tk.Tk):
                     return
 
                 # Convert pixel measurements to cm-based measurements
-                result_to_save.update({"LeafBladeArea_cm2": (result_to_save["LeafBladeArea_px"] * resolution**2),
+                result_to_save.update({"TotalLeafArea_cm2": (result_to_save["TotalLeafArea_px"] * resolution**2),
+                                    "LeafBladeArea_cm2": (result_to_save["LeafBladeArea_px"] * resolution**2),
                                    "PetioleArea_cm2": (result_to_save["PetioleArea_px"] * resolution**2),
                                    "PetioleLength_cm": (result_to_save["PetioleLength_px"] * resolution),
                                    "Resolution": resolution })
