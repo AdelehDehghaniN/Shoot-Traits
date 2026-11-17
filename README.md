@@ -148,7 +148,10 @@ The following outputs are automatically exported to the selected output folder:
 - **NumberInitialLeaves:** Number of initially detected leaves.
 - **NumberDeletedLeaves:** Number of leaves manually deleted during correction.
 - **NumberFinalLeaves:** Final number of leaves after manual correction.
-
+- **ProjectedRosetteArea_cm2:** Projected area of the rosette in cm^2.
+- **RosettePerimeter_cm:** Perimeter of the rosette in cm^2.
+- **Resolution:** Resolution of the image.  
+                         
 
 
 ## 5. Leaf Traits
@@ -192,7 +195,7 @@ The following outputs are automatically exported to the selected output folder:
 - **LeafBladeArea_cm2:**  Area of the leaf blade, excluding the petiole, in  cm^2.
 - **PetioleArea_cm2:** Area of the detected petiole in cm^2.
 - **PetioleLength_cm:** Length of the detected petiole in cm.
-- **Resolution:**  Resolution of the image.                       
+- **Resolution:** Resolution of the image.                       
 
 <p align="center">
   <img src="Doc-Images/Rosette_GUI_1.png" width="45%">
