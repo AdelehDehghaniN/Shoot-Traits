@@ -40,7 +40,7 @@ The applications are developed in Python and use the following libraries:
 - scikit-image
 - OpenPyXL
 
-Tkinter is used to create the graphical user interfaces and is included in most standard Python installations.
+Tkinter creates the graphical user interfaces and is included in most standard Python installations.
 
 See `requirements.txt` for the complete list of dependencies.
 
@@ -110,13 +110,19 @@ Users can select image folders, view the generated binary masks, inspect detecte
 #### 1. Image Loading
 
 Select the folder containing the rosette images, then choose an output folder to save the generated results. Click "Start" to begin the workflow.
+<p align="center">
+  <img src="Doc-Images/1.png" width="45%">
+</p>
 
 #### 2. Rosette Center and Inner Exclusion Circle
 
-The rosette image will be displayed in the GUI. Click on the center of the rosette to define its position, then enter a percentage value to adjust the radius of the inner exclusion circle.
+The GUI displays the rosette image. Click on the center of the rosette to define its position, then enter a percentage value to adjust the radius of the inner exclusion circle.
 The selected center and exclusion circle will be displayed on the image for visual inspection.
 Optionally, enter the image resolution (pixels per cm) to obtain trait measurements in both pixels and centimeters. If the resolution field is left empty, measurements will be reported in pixels only.
 Click "Apply" once the settings are satisfactory.
+<p align="center">
+  <img src="Doc-Images/2.png" width="45%">
+</p>
 
 #### 3. Leaf Detection and Manual Correction
 
@@ -124,6 +130,10 @@ Detected leaves will be displayed on the rosette image for visual inspection and
 - Add leaves: Left-click on a missing leaf.
 - Delete leaves: Right-click on an incorrectly detected leaf.
 Once the corrections are complete, click "Confirm" to proceed.
+<p align="center">
+  <img src="Doc-Images/3.png" width="45%">
+  <img src="Doc-Images/4.png" width="45%">
+</p>
 
 #### 4. Rosette Trait Calculation
 
