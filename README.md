@@ -175,6 +175,9 @@ Users can select image folders, visualize the generated binary masks, inspect th
 #### 1. Image Loading
 
 Select the folder containing the leaf images, then choose an output folder to save the generated results. Click "Start" to begin the workflow.
+<p align="center">
+  <img src="Doc-Images/L1.png" width="55%">
+</p>
 
 #### 2. Petiole Position Identification
 
@@ -183,6 +186,9 @@ Select either Short Petiole or Long Petiole to determine the appropriate petiole
 The selected separation line will be displayed on the image for visual inspection. You can switch between the two options until you are satisfied with the result.
 Optionally, enter the image resolution (pixels per cm) to obtain trait measurements in both pixels and centimeters. If the resolution field is left empty, measurements will be reported in pixels only.
 Click "Confirm" once the selected petiole position is satisfactory.
+<p align="center">
+  <img src="Doc-Images/L2.png" width="55%">
+</p>
 
 #### 3. Leaf Trait Calculation
 
