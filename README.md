@@ -213,13 +213,6 @@ The following outputs are automatically exported to the selected output folder:
 - **PetioleLength_cm:** Length of the detected petiole in cm.
 - **Resolution:** Resolution of the image.                       
 
-<p align="center">
-  <img src="Doc-Images/Rosette_GUI_1.png" width="45%">
-  <img src="Doc-Images/Rosette_GUI_2.png" width="45%">
-  <img src="Doc-Images/Rosette_GUI_3.png" width="45%">
-  <img src="Doc-Images/Rosette_GUI_4.png" width="45%">
-</p>
-
 
 ---
 
