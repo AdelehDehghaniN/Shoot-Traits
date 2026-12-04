@@ -1,3 +1,5 @@
+# DOI
+[![DOI](https://zenodo.org/badge/github/1453868310.svg)](https://doi.org/10.5281/zenodo.24830280)
 # Shoot-Traits
 # Automated Plant Phenotyping GUIs 🌱
 
